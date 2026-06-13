@@ -10,6 +10,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -48,9 +49,11 @@ public class EnvParamController extends BaseController {
     public WebResp<String> addEnvParam(@RequestParam("envId") Long envId, @RequestBody EnvParamDto envParam) {
         log.info("add an EnvParam to {} : {} ", envId, JSON.toJSONString(envParam));
 
+        Env env = envRepo.findOne(envId);
+        Assert.notNull(env, "Env [" + envId + "] not exist");
         EnvParam saveEnvParam = new EnvParam();
         BeanUtils.copyProperties(envParam, saveEnvParam);
-        saveEnvParam.setEnv(envRepo.findOne(envId));
+        saveEnvParam.setEnv(env);
         envParamRepo.save(saveEnvParam);
 
         return WebResp.success("save EnvParam success");
@@ -61,6 +64,7 @@ public class EnvParamController extends BaseController {
     public WebResp<String> updateEnvParam(@RequestBody EnvParamDto envParam) {
         log.info("update envParam. envParam={}", JSON.toJSONString(envParam));
         EnvParam updateEnvParam = envParamRepo.findOne(envParam.getId());
+        Assert.notNull(updateEnvParam, "EnvParam [" + envParam.getId() + "] not exist");
 
         log.info("updateEnvParam={}", JSON.toJSONString(updateEnvParam));
 
@@ -75,6 +79,7 @@ public class EnvParamController extends BaseController {
     @RequestMapping(method = RequestMethod.DELETE)
     public WebResp<String> delete(@RequestParam("id") Long id) {
         EnvParam envParam = envParamRepo.findOne(id);
+        Assert.notNull(envParam, "EnvParam [" + id + "] not exist");
 
         log.info("delete envParam. envParam={}", JSON.toJSONString(envParam));
 
@@ -92,6 +97,7 @@ public class EnvParamController extends BaseController {
     @RequestMapping(path = "/batch", method = RequestMethod.POST)
     public WebResp<String> createBatch(@RequestParam("envId") Long envId, @RequestBody List<EnvParamDto> envParams) {
         Env env = envRepo.findOne(envId);
+        Assert.notNull(env, "Env [" + envId + "] not exist");
         log.info("add EnvParams to {} : {} ", env.getName(), envParams);
 
         for (EnvParamDto envParam : envParams) {
