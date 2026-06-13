@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.security.access.annotation.Secured;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -81,6 +82,8 @@ public class EnvController extends BaseController {
     @Secured("ROLE_ADMIN")
     public WebResp<String> deleteEnv(@RequestParam("id") Long id) {
         Env env = envRepo.findOne(id);
+        Assert.notNull(env, "Env [" + id + "] not exist");
+
         log.info("delete env. env={}", JSON.toJSONString(env));
 
         // 删除实际持久化内容
@@ -104,6 +107,7 @@ public class EnvController extends BaseController {
     @Secured("ROLE_ADMIN")
     public WebResp<String> updateEnv(@RequestBody EnvDto env) {
         Env u = envRepo.findOne(env.getId());
+        Assert.notNull(u, "Env [" + env.getId() + "] not exist");
 
         log.info("update env. u={} env={}", JSON.toJSONString(u), JSON.toJSONString(env));
 
