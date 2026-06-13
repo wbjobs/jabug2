@@ -131,7 +131,7 @@ public class ProjectController extends BaseController {
         for (Env env : updateProject.getEnvs()) {
             boolean remove = true;
             for (EnvDto envDto : project.getEnvs()) {
-                if (env.getId() == envDto.getId()) {
+                if (env.getId().equals(envDto.getId())) {
                     remove = false;
                     break;
                 }
@@ -146,7 +146,7 @@ public class ProjectController extends BaseController {
         for (EnvDto envDto : project.getEnvs()) {
             boolean add = true;
             for (Env env : updateProject.getEnvs()) {
-                if (env.getId() == envDto.getId()) {
+                if (env.getId().equals(envDto.getId())) {
                     add = false;
                     break;
                 }
