@@ -242,10 +242,8 @@ public class ProjectController extends BaseController {
         owner.getEnvs().remove(env);
         projectRepo.save(owner);
 
-        // 删除持久化内容
-        for (Label label : owner.getLabels()) {
-            persistenceService.deletePropertiesByLabel(label);
-        }
+        // 删除持久化内容：只删该项目在指定环境下的配置
+        persistenceService.deletePropertiesByProjectAndEnv(owner.getName(), env.getName());
 
         return WebResp.success("remove project [" + owner.getName() + "] env [" + env.getName() + "] success");
     }
