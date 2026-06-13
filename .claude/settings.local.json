@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -pl scca-plugin-git -am -DskipTests -o compile)",
+      "Bash(timeout 240 mvn -pl scca-plugin-git -am -DskipTests compile)"
+    ]
+  }
+}
