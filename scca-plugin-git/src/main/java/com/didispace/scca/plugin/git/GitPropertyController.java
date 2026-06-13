@@ -59,7 +59,9 @@ public class GitPropertyController {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Failed to read properties from git for application={}, profile={}, label={}",
+                    application, profile, label, e);
+            throw new GitOperationException("Failed to read properties from git: " + e.getMessage(), e);
         } finally {
             FileUtils.deleteDirectory(new File(projectInfo.getDir()));
         }
@@ -97,7 +99,9 @@ public class GitPropertyController {
             CmdRunner.execute("git push", new File(projectInfo.getDir()));
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Failed to delete properties from git for application={}, profile={}, label={}",
+                    application, profile, label, e);
+            throw new GitOperationException("Failed to delete properties from git: " + e.getMessage(), e);
         } finally {
             FileUtils.deleteDirectory(new File(projectInfo.getDir()));
         }
@@ -162,7 +166,9 @@ public class GitPropertyController {
             CmdRunner.execute("git push", new File(projectInfo.getDir()));
 
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Failed to save properties to git for application={}, profile={}, label={}",
+                    application, profile, label, e);
+            throw new GitOperationException("Failed to save properties to git: " + e.getMessage(), e);
         } finally {
             FileUtils.deleteDirectory(new File(projectInfo.getDir()));
         }
