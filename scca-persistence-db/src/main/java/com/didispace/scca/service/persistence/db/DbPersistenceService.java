@@ -49,7 +49,7 @@ public class DbPersistenceService implements PersistenceService {
         for(Env env : envRepo.findAll()) {
             String url = urlMakerService.configServerBaseUrl(env.getName()) + "/deletePropertiesByProject?application={1}";
             Integer rows = restTemplate.getForObject(url, Integer.class, application);
-            log.info("delete project [{}] in env [{}] property rows {}", application, rows);
+            log.info("delete project [{}] in env [{}] property rows {}", application, env.getName(), rows);
         }
     }
 
