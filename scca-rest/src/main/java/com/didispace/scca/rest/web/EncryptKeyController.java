@@ -8,6 +8,7 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.Assert;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -55,6 +56,7 @@ public class EncryptKeyController extends BaseController {
     @RequestMapping(method = RequestMethod.DELETE)
     public WebResp<String> deleteEncryptKey(@RequestParam("encryptKeyId") Long encryptKeyId) {
         EncryptKey encryptKey = encryptKeyRepo.findOne(encryptKeyId);
+        Assert.notNull(encryptKey, "EncryptKey [" + encryptKeyId + "] not exist");
 
         log.info("delete EncryptKey : " + encryptKey);
         encryptKeyRepo.delete(encryptKeyId);
