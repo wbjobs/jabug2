@@ -62,10 +62,11 @@ public class DbPersistenceService implements PersistenceService {
 
     @Override
     public void deletePropertiesByLabel(Label label) {
-        // TODO
-//        int rows = propertyRepo.deleteAllByLabel(label);
-//        log.info("delete project [{}] label [{}] property rows {}",
-//                label.getProject().getName(), label.getName(), rows);
+        for (Env env : envRepo.findAll()) {
+            String url = urlMakerService.configServerBaseUrl(env.getName()) + "/deletePropertiesByLabel?label={1}";
+            Integer rows = restTemplate.getForObject(url, Integer.class, label.getName());
+            log.info("delete label [{}] in env [{}] property rows {}", label.getName(), env.getName(), rows);
+        }
     }
 
     @Override
