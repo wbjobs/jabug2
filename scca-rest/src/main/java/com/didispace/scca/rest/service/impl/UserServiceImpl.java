@@ -103,11 +103,11 @@ public class UserServiceImpl implements UserService {
      */
     private void checkUserParams(User user){
         String username = user.getUsername();
-        if (!Pattern.matches("\\w{0,19}$", username)){
+        if (!Pattern.matches("\\w{1,20}$", username)){
             throw new ServiceException("用户名长度必须为 1-20 位，且只能包含字母、数字和下划线");
         }
         String password = user.getPassword();
-        if (!Pattern.matches("\\w{5,17}$", password)){
+        if (!Pattern.matches("\\w{6,18}$", password)){
             throw new ServiceException("密码长度必须为 6-18 位，且只能包含字母、数字和下划线");
         }
         int nicknameLength = user.getNickname().length();
