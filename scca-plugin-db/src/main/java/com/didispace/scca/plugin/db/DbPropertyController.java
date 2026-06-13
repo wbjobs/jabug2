@@ -61,9 +61,8 @@ public class DbPropertyController {
     @Transactional
     @RequestMapping(path = "/deletePropertiesByLabel", method = RequestMethod.GET)
     public int deletePropertiesByLabel(@RequestParam String label) {
-        // TODO
-        int rows = 0;
-//        int rows = propertyRepo.deleteAllByLabel(label);
+        int rows = propertyRepo.deleteAllByLabel(label);
+        log.info("delete label [{}] property rows {}", label, rows);
         return rows;
     }
 
